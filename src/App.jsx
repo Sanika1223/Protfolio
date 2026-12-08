@@ -1,3 +1,4 @@
+import { GooeyLoader } from './components/ui/loader-10';
 import { useEffect, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -117,8 +118,19 @@ function ProjectVisual({ variant = 'chart' }) {
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [active, setActive] = useState('Home');
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
+    const timer = setTimeout(() => {
+      setIsLoading(false);
+    }, 2200);
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    if (isLoading) return;
+
     const ctx = gsap.context(() => {
       gsap.from('.hero-copy > *', {
         y: 24,
@@ -154,9 +166,11 @@ export default function App() {
     });
 
     return () => ctx.revert();
-  }, []);
+  }, [isLoading]);
 
   useEffect(() => {
+    if (isLoading) return;
+
     const sections = navItems
       .map((item) => document.getElementById(item.toLowerCase()))
       .filter(Boolean);
@@ -175,12 +189,24 @@ export default function App() {
 
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
-  }, []);
+  }, [isLoading]);
 
   const closeMenu = () => setMenuOpen(false);
 
-  return (
-    <main>
+return (
+  <>
+    {isLoading ? (
+      <div className="loading-screen">
+        <GooeyLoader
+          className="portfolio-gooey-loader"
+          primaryColor="#f87171"
+          secondaryColor="#fca5a5"
+          borderColor="#e5e7eb"
+        />
+        <p className="loading-greeting">Hi, I'm Sanika!</p>
+      </div>
+    ) : (
+      <main>
       <section className="hero" id="home">
         <div
           className="hero-frame"
@@ -405,6 +431,8 @@ export default function App() {
         <a href="#home" className="back-top">BACK TO TOP ↑</a>
         <small>© {new Date().getFullYear()} SANIKA PARATE</small>
       </footer>
-    </main>
+      </main>
+    )}
+  </>
   );
 }
