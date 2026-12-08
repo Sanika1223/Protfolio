@@ -1,0 +1,302 @@
+
+.mushroom-contact {
+  position: fixed;
+  right: 35px;
+  bottom: 28px;
+  z-index: 999;
+  width: 75px;
+  height: 95px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mushroom {
+  position: relative;
+  width: 65px;
+  height: 78px;
+  display: block;
+  animation: mushroom-float 2.5s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.mushroom-cap {
+  position: absolute;
+  top: 4px;
+  left: 3px;
+  width: 59px;
+  height: 37px;
+  background: linear-gradient(145deg, #ff9b9b, #ff527f 65%, #d92c69);
+  border-radius: 55% 55% 25% 25%;
+  box-shadow:
+    0 5px 14px #ff527f55,
+    inset 0 4px 7px #ffffff75;
+  z-index: 2;
+}
+
+.spot {
+  position: absolute;
+  background: #fff0e9;
+  border-radius: 50%;
+}
+
+.spot-one {
+  width: 10px;
+  height: 8px;
+  top: 8px;
+  left: 15px;
+}
+
+.spot-two {
+  width: 7px;
+  height: 7px;
+  top: 19px;
+  left: 39px;
+}
+
+.spot-three {
+  width: 6px;
+  height: 6px;
+  top: 5px;
+  left: 43px;
+}
+
+.mushroom-stem {
+  position: absolute;
+  width: 30px;
+  height: 39px;
+  bottom: 1px;
+  left: 18px;
+  background: linear-gradient(90deg, #ffe0c9, #fff4e7, #edc5a8);
+  border-radius: 35% 35% 45% 45%;
+  box-shadow: inset -4px 0 5px #c98e7955;
+}
+
+.mushroom-face {
+  position: absolute;
+  top: 43px;
+  left: 19px;
+  width: 28px;
+  height: 17px;
+  z-index: 3;
+}
+
+.mushroom-eye {
+  position: absolute;
+  top: 2px;
+  width: 5px;
+  height: 7px;
+  background: #38232c;
+  border-radius: 50%;
+  animation: mushroom-blink 4s infinite;
+}
+
+.left-eye {
+  left: 3px;
+}
+
+.right-eye {
+  right: 3px;
+}
+
+.mushroom-blush {
+  position: absolute;
+  top: 10px;
+  width: 6px;
+  height: 3px;
+  background: #f58c9d;
+  border-radius: 50%;
+  opacity: 0.8;
+}
+
+.left-blush {
+  left: -3px;
+}
+
+.right-blush {
+  right: -3px;
+}
+
+.mushroom-smile {
+  position: absolute;
+  width: 7px;
+  height: 4px;
+  left: 10px;
+  top: 9px;
+  border-bottom: 1.5px solid #8b4d55;
+  border-radius: 50%;
+}
+
+.mushroom-message {
+  position: absolute;
+  right: 77px;
+  top: 27px;
+  padding: 9px 14px;
+  white-space: nowrap;
+  color: #fff2f5;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  background: #25151f;
+  border: 1px solid #ff8cae80;
+  border-radius: 20px;
+  box-shadow: 0 5px 20px #ff527f25;
+  opacity: 0;
+  transform: translateX(8px) scale(0.9);
+  pointer-events: none;
+  transition: 0.25s ease;
+}
+
+.mushroom-message.visible {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+}
+
+.mushroom-contact:hover .mushroom {
+  animation: mushroom-bounce 0.55s ease-in-out infinite alternate;
+}
+
+@keyframes mushroom-float {
+  0%, 100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(2deg);
+  }
+}
+
+@keyframes mushroom-bounce {
+  from {
+    transform: translateY(0) rotate(-5deg);
+  }
+  to {
+    transform: translateY(-9px) rotate(5deg);
+  }
+}
+
+@keyframes mushroom-blink {
+  0%, 45%, 49%, 100% {
+    transform: scaleY(1);
+  }
+  47% {
+    transform: scaleY(0.1);
+  }
+}
+
+@media (max-width: 600px) {
+  .mushroom-contact {
+    right: 16px;
+    bottom: 18px;
+  }
+}
+
+.mushroom-widget {
+  position: fixed;
+  right: 35px;
+  bottom: 28px;
+  z-index: 999;
+}
+
+/* Mushroom button */
+.mushroom-widget .mushroom-contact {
+  position: relative;
+  right: auto;
+  bottom: auto;
+}
+
+/* Contact panel */
+.mushroom-panel {
+  position: absolute;
+  right: 0;
+  bottom: 115px;
+  width: 320px;
+  padding: 28px;
+  background: #25151f;
+  border: 1px solid #ff8cae70;
+  border-radius: 20px;
+  box-shadow: 0 12px 45px #0008, 0 0 25px #ff527f18;
+  animation: panel-appear 0.3s ease;
+}
+
+.panel-close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.panel-eyebrow {
+  color: #ff8cae;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.mushroom-panel h3 {
+  color: #fff2f5;
+  font-size: 27px;
+  margin-bottom: 9px;
+}
+
+.panel-description {
+  color: #c6aeb9;
+  font-size: 12px;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.mushroom-panel > a {
+  display: block;
+  padding: 13px 0;
+  border-top: 1px solid #ffffff18;
+  color: #fff2f5;
+  font-size: 13px;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: color 0.2s ease;
+}
+
+.mushroom-panel > a:hover {
+  color: #ff9bb8;
+}
+
+.mushroom-panel > a span {
+  display: block;
+  color: #ff8cae;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  margin-bottom: 5px;
+}
+
+@keyframes panel-appear {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 600px) {
+  .mushroom-widget {
+    right: 16px;
+    bottom: 18px;
+  }
+
+  .mushroom-panel {
+    width: min(320px, calc(100vw - 32px));
+    right: -5px;
+    bottom: 110px;
+  }
+}
