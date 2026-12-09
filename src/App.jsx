@@ -11,11 +11,11 @@ import {
   Database,
   Menu,
   X,
-  FileSpreadsheet,
-  Sparkles,
 } from 'lucide-react';
 import './App.css';
 import MushroomContact from './components/ui/MushroomContact';
+import CurvedLensCarousel from './components/ui/CurvedLensCarousel';
+import GradientBlinds from './components/ui/GradientBlinds';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -66,6 +66,7 @@ const projects = [
     desc: 'Built an interactive dashboard to analyse 25,000 delivery records, track operational KPIs, identify delays and evaluate delivery partner performance.',
     stack: ['React', 'Python', 'FastAPI', 'PostgreSQL'],
     tone: 'orange',
+    image: '/images/delivery-performance.webp',
     github: 'https://github.com/Sanika1223/Delivery-Performance-',
   },
   {
@@ -75,6 +76,7 @@ const projects = [
     desc: 'Developed a four-page Power BI dashboard to explore sales trends, product performance, customer insights and inventory operations.',
     stack: ['Power BI', 'DAX', 'Power Query'],
     tone: 'sand',
+    image: '/images/adidas-sales-analysis.webp',
     github: 'https://github.com/Sanika1223/Adidas-Sales-Dashboard',
   },
   {
@@ -84,6 +86,7 @@ const projects = [
     desc: 'Cleaned and analysed loan data using Python and developed a Power BI dashboard to explore borrower profiles and default risk patterns.',
     stack: ['Python', 'Pandas', 'Power BI'],
     tone: 'rust',
+    image: '/images/loan-default-risk.webp',
     github: 'https://github.com/Sanika1223/Loan-Default-Risk-Analysis',
   },
   {
@@ -95,6 +98,22 @@ const projects = [
     tone: 'orange',
     github: 'https://github.com/Sanika1223/AI_Business_Operations_Intelligence',
   },
+  {
+    no: '05',
+    name: 'Customer Churn Analysis',
+    type: 'CUSTOMER ANALYTICS',
+    desc: 'Analysed customer behaviour and retention patterns to identify churn indicators, understand customer loyalty and uncover opportunities to improve retention.',
+    stack: ['Python', 'Pandas', 'Power BI', 'SQL'],
+    tone: 'rust',
+  },
+  {
+    no: '06',
+    name: 'Customer Segmentation & RFM Analysis',
+    type: 'MARKETING ANALYTICS',
+    desc: 'Applied RFM analysis to segment customers based on purchasing behaviour and identify valuable customer groups for targeted business strategies.',
+    stack: ['Python', 'Pandas', 'SQL', 'Data Visualization'],
+    tone: 'sand',
+  },
 ];
 
 function SectionHeading({ eyebrow, title, accent, note }) {
@@ -105,64 +124,6 @@ function SectionHeading({ eyebrow, title, accent, note }) {
         {title} <span>{accent}</span>
       </h2>
       {note && <p className="section-note">{note}</p>}
-    </div>
-  );
-}
-
-function ProjectVisual({ variant = 'chart' }) {
-  return (
-    <div
-      className={`project-visual visual-${variant}`}
-      aria-hidden="true"
-    >
-      <div className="visual-top">
-        <i />
-        <i />
-        <i />
-        <span>
-          INSIGHT / 0
-          {variant === 'chart'
-            ? '1'
-            : variant === 'table'
-              ? '2'
-              : '3'}
-        </span>
-      </div>
-
-      <div className="visual-content">
-        <div className="visual-sidebar">
-          <b />
-          <b />
-          <b />
-          <b />
-        </div>
-
-        <div className="visual-main">
-          <div className="visual-heading-line" />
-
-          <div className="visual-metric-row">
-            <i />
-            <i />
-            <i />
-          </div>
-
-          <div className="visual-chart">
-            <span />
-            <span />
-            <span />
-            <span />
-            <span />
-            <span />
-            <span />
-          </div>
-
-          <div className="visual-bottom">
-            <i />
-            <i />
-            <i />
-          </div>
-        </div>
-      </div>
     </div>
   );
 }
@@ -191,15 +152,6 @@ export default function App() {
         stagger: 0.1,
         ease: 'power3.out',
         delay: 0.12,
-      });
-
-      gsap.from('.hero-gallery .gallery-card', {
-        y: 35,
-        opacity: 0,
-        duration: 1,
-        stagger: 0.15,
-        ease: 'power3.out',
-        delay: 0.25,
       });
 
       gsap.utils.toArray('.reveal').forEach((element) => {
@@ -281,8 +233,14 @@ export default function App() {
 
                 event.currentTarget.style.setProperty('--pointer-x', `${x}%`);
                 event.currentTarget.style.setProperty('--pointer-y', `${y}%`);
-                event.currentTarget.style.setProperty('--pointer-dx', `${(x - 50) / 50}`);
-                event.currentTarget.style.setProperty('--pointer-dy', `${(y - 50) / 50}`);
+                event.currentTarget.style.setProperty(
+                  '--pointer-dx',
+                  `${(x - 50) / 50}`
+                );
+                event.currentTarget.style.setProperty(
+                  '--pointer-dy',
+                  `${(y - 50) / 50}`
+                );
               }}
               onPointerLeave={(event) => {
                 event.currentTarget.style.setProperty('--pointer-x', '50%');
@@ -291,6 +249,35 @@ export default function App() {
                 event.currentTarget.style.setProperty('--pointer-dy', '0');
               }}
             >
+              {/* GRADIENT BLINDS BACKGROUND */}
+              <div className="hero-gradient-bg">
+                <GradientBlinds
+                  gradientColors={[
+                    '#7f3438',
+                    '#f87171',
+                    '#fca5a5',
+                    '#6b343b',
+                  ]}
+                  angle={25}
+                  blindCount={24}
+                  blindMinWidth={60}
+                  spotlightRadius={0.20}
+                  spotlightSoftness={2.2}
+                  spotlightOpacity={0.5}
+                  shine={0.18}
+                  relief={0.2}
+                  glow={0.05}
+                  sway={0.15}
+                  speed={0.85}
+                  hoverTilt={0.15}
+                  clickEffect="ripple"
+                  idle="drift"
+                  noise={0.06}
+                  gradientSpeed={0.99}
+                  mixBlendMode="lighten"
+                />
+              </div>
+
               <header className="site-header">
                 <a className="brand" href="#home" onClick={closeMenu}>
                   SANIKA <span>PARATE</span><i>.</i>
@@ -332,101 +319,30 @@ export default function App() {
               <div className="hero-layout">
                 <div className="hero-copy">
                   <p className="eyebrow">
-                    DATA ANALYTICS · PORTFOLIO 2026
+                    DATA ANALYTICS · COURAGE TO EXPLORE
                   </p>
 
                   <h1
                     style={{
-                      fontSize: 'clamp(44px, 5vw, 68px)',
+                      fontSize: 'clamp(40px, 5vw, 64px)',
                       lineHeight: 1.08,
                     }}
                   >
-                    Curiosity is
-                    <br />
-                    <span>my instinct.</span>
+                    I've always felt there was more to{' '}
+                    <span>discover.</span>
                   </h1>
-
+                  <br></br>
                   <h2 className="hero-tagline">
-                    Data is my language.
+                    Curious enough to question. Brave enough to explore.
                   </h2>
 
                   <p className="hero-intro">
-                    I'm a Computer Science graduate with a passion
-                    for exploring data, solving problems and
-                    discovering patterns hidden beneath the numbers.
-                    With hands-on skills in Python, SQL, Excel and
-                    Power BI, I transform raw information into
-                    meaningful insights and interactive
-                    visualizations. I enjoy combining analytical
-                    thinking with creativity to make complex data
-                    easier to understand and turn findings into
-                    informed decisions.
+                    I find excitement in the unknown, courage in challenges,
+                    and meaning in the little details others might overlook. I
+                    believe every new challenge is a chance to discover
+                    something, learn something, and become a little better than
+                    yesterday.
                   </p>
-                </div>
-
-                <div className="hero-gallery" aria-label="Portfolio preview">
-                  <div className="gallery-card gallery-tall">
-                    <div className="gallery-label">01 / ANALYTICS</div>
-
-                    <div className="dashboard-art">
-                      <div className="dash-head">
-                        <span>OVERVIEW</span>
-                        <b>•••</b>
-                      </div>
-
-                      <div className="dash-big-number">
-                        84.6<span>%</span>
-                      </div>
-
-                      <div className="dash-caption">CUSTOMER RETENTION</div>
-
-                      <div className="dash-bars">
-                        <i /><i /><i /><i />
-                        <i /><i /><i /><i />
-                      </div>
-
-                      <div className="dash-line">
-                        <i /><i /><i /><i /><i />
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="gallery-card gallery-middle">
-                    <div className="gallery-label">02 / REPORTING</div>
-
-                    <div className="report-art">
-                      <div className="report-ring">
-                        <span>72%</span>
-                      </div>
-
-                      <div className="report-lines">
-                        <i /><i /><i /><i />
-                      </div>
-
-                      <div className="report-blocks">
-                        <i /><i /><i />
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="gallery-card gallery-small">
-                    <div className="gallery-label">03 / INSIGHT</div>
-
-                    <div className="insight-art">
-                      <div className="insight-sun" />
-                      <div className="insight-wave wave-one" />
-                      <div className="insight-wave wave-two" />
-                      <span>
-                        DATA
-                        <br />
-                        IN MOTION
-                      </span>
-                    </div>
-                  </div>
-
-                  <span className="gallery-index">
-                    A STUDY IN CLARITY & CURIOSITY
-                  </span>
                 </div>
               </div>
 
@@ -465,9 +381,7 @@ export default function App() {
                           <Icon size={19} />
                         </span>
 
-                        <span className="skill-count">
-                          0{index + 1}
-                        </span>
+                        <span className="skill-count">0{index + 1}</span>
                       </div>
 
                       <h3>{group.title}</h3>
@@ -487,63 +401,10 @@ export default function App() {
           {/* PROJECTS SECTION */}
           <section className="projects section" id="projects">
             <div className="section-inner">
-              <div className="projects-top reveal">
-                <SectionHeading
-                  eyebrow="02 / SELECTED WORK"
-                  title="A few things"
-                  accent="I’ve built."
-                  note="A selection of projects where data, code and curiosity meet."
-                />
-
-                <span className="project-total">
-                  04 <small>PROJECTS</small>
-                </span>
-              </div>
-
-              <div className="project-list">
-                {projects.map((project, index) => (
-                  <a
-                    className={`project-item ${project.tone} reveal`}
-                    key={project.no}
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`View ${project.name} on GitHub`}
-                  >
-                    <div className="project-no">
-                      {project.no}
-                    </div>
-
-                    <ProjectVisual
-                      variant={
-                        index === 0
-                          ? 'chart'
-                          : index === 1
-                            ? 'table'
-                            : 'trend'
-                      }
-                    />
-
-                    <div className="project-info">
-                      <p className="project-type">
-                        {project.type}
-                      </p>
-
-                      <h3>{project.name}</h3>
-
-                      <p className="project-desc">
-                        {project.desc}
-                      </p>
-
-                      <div className="project-stack">
-                        {project.stack.map((item) => (
-                          <span key={item}>{item}</span>
-                        ))}
-                      </div>
-                    </div>
-                  </a>
-                ))}
-              </div>
+              <CurvedLensCarousel
+                slides={projects}
+                label="02 / SELECTED WORK"
+              />
 
               <p className="project-footnote">
                 MORE IDEAS ARE ALWAYS TAKING SHAPE <span>✳</span>
@@ -573,9 +434,7 @@ export default function App() {
 
                   <p>GH Raisoni University</p>
 
-                  <span className="timeline-meta">
-                    CGPA · 8.51
-                  </span>
+                  <span className="timeline-meta">CGPA · 8.51</span>
                 </div>
 
                 <div className="timeline-entry">
@@ -586,8 +445,8 @@ export default function App() {
                   <h3>Analytics & project work</h3>
 
                   <p>
-                    Hands-on work across data analysis,
-                    dashboards, Python and SQL projects.
+                    Hands-on work across data analysis, dashboards, Python and
+                    SQL projects.
                   </p>
 
                   <span className="timeline-meta">
@@ -603,14 +462,11 @@ export default function App() {
                   <h3>Growing as a data professional</h3>
 
                   <p>
-                    Strengthening analytical skills, building
-                    practical projects and exploring opportunities
-                    in data analytics.
+                    Strengthening analytical skills, building practical
+                    projects and exploring opportunities in data analytics.
                   </p>
 
-                  <span className="timeline-meta">
-                    WHAT’S NEXT
-                  </span>
+                  <span className="timeline-meta">WHAT’S NEXT</span>
                 </div>
               </div>
             </div>
