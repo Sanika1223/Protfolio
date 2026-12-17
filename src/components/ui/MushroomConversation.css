@@ -1,0 +1,73 @@
+.mushroom-conversation { position: relative; }
+.mushroom-conversation .mushroom-stage { cursor:var(--portfolio-hand-cursor, pointer); }
+.mushroom-dialogue {
+  position: absolute;
+  z-index: 2;
+  left: calc(50% + 150px);
+  top: 24%;
+  width: clamp(180px, 23vw, 260px);
+}
+.mushroom-bubble {
+  position: relative;
+  padding: 13px 37px 13px 15px;
+  border: 1px solid #E9E7EF;
+  border-radius: 17px;
+  background: linear-gradient(145deg, #FFFFFF, #F8F7FC);
+  color: #17151F;
+  box-shadow: 0 8px 24px #17151f14;
+  text-align: left;
+  transform-origin: left center;
+  animation: mushroom-speak .26s ease-out both;
+}
+.mushroom-bubble p { margin: 0; font-size: 14px; line-height: 1.5; }
+.mushroom-bubble::before {
+  content: '';
+  position: absolute;
+  top: 23px;
+  left: -6px;
+  width: 10px;
+  height: 10px;
+  background: #FFFFFF;
+  border-left: 1px solid #E9E7EF;
+  border-bottom: 1px solid #E9E7EF;
+  transform: rotate(45deg);
+}
+.mushroom-bubble button {
+  position: absolute;
+  top: 4px;
+  right: 5px;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #858394;
+  cursor:var(--portfolio-hand-cursor, pointer);
+  font-size: 20px;
+  line-height: 1;
+}
+.mushroom-bubble button:hover { color: #17151F; background: #E9E7EF; }
+@keyframes mushroom-speak {
+  from { opacity: 0; transform: translateY(7px) scale(.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@media (max-width: 890px) {
+  .mushroom-dialogue {
+    top: 10px;
+    left: 50%;
+    width: min(270px, calc(100% - 24px));
+    transform: translate(-50%, -100%);
+  }
+  .mushroom-bubble { transform-origin: center bottom; }
+  .mushroom-bubble::before {
+    top: auto;
+    bottom: -6px;
+    left: calc(50% - 5px);
+    transform: rotate(-45deg);
+    background: #F8F7FC;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mushroom-bubble { animation: none; }
+}

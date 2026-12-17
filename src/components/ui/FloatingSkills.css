@@ -1,0 +1,111 @@
+.physics-pile {
+  background: #F4F1FA;
+  color: #17151F;
+  border: 1px solid #E9E7EF;
+  border-radius: 28px;
+  overflow: hidden;
+  position: relative;
+  isolation: isolate;
+  box-shadow: 0 18px 38px color-mix(in srgb, #17151F 9%, transparent);
+}
+.physics-pile h3 {
+  padding: 24px 26px 0;
+  color: #858394;
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+.physics-field {
+  height: clamp(360px, 40vw, 490px);
+  position: relative;
+  margin: 0 9px 10px;
+}
+.physics-tag {
+  --fill: #E6F1F4;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: max-content;
+  visibility: hidden;
+  border: 1px solid #E9E7EF;
+  border-radius: 999px;
+  background: var(--fill);
+  color: #17151F;
+  font-size: 15px;
+  line-height: 1.2;
+  font-weight: 650;
+  padding: 12px 17px;
+  white-space: nowrap;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  box-shadow: inset 0 1px 0 #FFFFFF, 0 3px 7px color-mix(in srgb, #17151F 10%, transparent);
+}
+.physics-tag[data-tone="1"] { --fill: #EAE9F6; }
+.physics-tag[data-tone="2"] { --fill: #F2EAF5; }
+.physics-tag[data-tone="3"] { --fill: #E8ECF8; }
+.physics-tag[data-tone="4"] { --fill: #F4F1FA; }
+.physics-tag[data-tone="5"] { --fill: #EAF3F0; }
+.physics-tag:focus-visible { outline: 2px solid #9256E9; outline-offset: 2px; z-index: 1; }
+.physics-tag[data-grabbed] {
+  z-index: 2;
+  cursor: grabbing;
+  border-color: transparent;
+  background: linear-gradient(var(--fill), var(--fill)) padding-box,
+    linear-gradient(110deg, #53C5D7, #7195ED, #9256E9) border-box;
+}
+@media (max-width: 760px) {
+  .physics-pile h3 { padding: 19px 19px 0; }
+  .physics-tag { font-size: 13px; padding: 9px 13px; }
+  .physics-field { height: 420px; }
+}
+
+.skills-showcase {
+  margin-bottom: clamp(24px, 4vw, 48px);
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 72px);
+}
+.skills-intro { color: #17151F; }
+.skills-eyebrow {
+  margin: 0 0 12px;
+  color: #858394;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .13em;
+}
+.skills-intro h2 {
+  margin: 0;
+  max-width: 14ch;
+  font-size: clamp(37px, 4.4vw, 63px);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -.063em;
+}
+.skills-description {
+  margin: 19px 0 0;
+  max-width: 47ch;
+  color: #858394;
+  font-size: 16px;
+  line-height: 1.7;
+}
+.skills-count {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 23px 0 0;
+  font-size: 14px;
+  font-weight: 800;
+}
+.skills-count::before {
+  content: '';
+  width: 18px;
+  height: 3px;
+  flex: none;
+  border-radius: 999px;
+  background: linear-gradient(110deg, #53C5D7, #7195ED, #9256E9);
+}
+@media (max-width: 760px) {
+  .skills-showcase { grid-template-columns: minmax(0, 1fr); }
+}

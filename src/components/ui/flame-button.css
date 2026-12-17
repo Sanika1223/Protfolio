@@ -1,0 +1,47 @@
+.flame-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: var(--flame-height);
+  max-width: 100%;
+  padding: 0 18px;
+  border: 1px solid var(--flame-border);
+  border-radius: 999px;
+  color: var(--flame-text);
+  background: linear-gradient(112deg, #53C5D726, #7195ED24 52%, #9256E92b);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.25;
+  text-decoration: none;
+  cursor:var(--portfolio-hand-cursor, pointer);
+  transition: box-shadow .28s ease, border-color .28s ease, transform .28s ease;
+}
+.flame-button-label { display: inline-flex; align-items: center; gap: 8px; }
+.flame-button-label svg { flex: none; }
+.flame-button-glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(ellipse 46px 62px at var(--flame-x, 50%) var(--flame-y, 95%), #53C5D7a8, transparent 90%),
+    radial-gradient(ellipse 82px 37px at var(--flame-x, 50%) calc(var(--flame-y, 95%) + 8px), #7195ED99, transparent 100%),
+    radial-gradient(ellipse 112px 36px at var(--flame-x, 50%) 110%, #9256E98c, transparent 95%);
+  transition: opacity .28s ease;
+}
+.flame-button:focus-visible { outline: 2px solid #9256E9; outline-offset: 3px; }
+.flame-button:is(:focus-visible, :active) .flame-button-glow { opacity: 1; }
+.flame-button:active { transform: scale(.98); }
+@media (hover: hover) {
+  .flame-button:hover { border-color: #7195ED80; box-shadow: 0 4px 18px #9256E933; }
+  .flame-button:hover .flame-button-glow { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flame-button, .flame-button-glow { transition: none; }
+  .flame-button:active { transform: none; }
+}

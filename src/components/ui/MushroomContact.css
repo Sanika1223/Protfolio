@@ -8,7 +8,7 @@
   height: 95px;
   border: none;
   background: transparent;
-  cursor: pointer;
+  cursor:var(--portfolio-hand-cursor, pointer);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -231,7 +231,7 @@
   border: none;
   color: #fff;
   font-size: 25px;
-  cursor: pointer;
+  cursor:var(--portfolio-hand-cursor, pointer);
 }
 
 .panel-eyebrow {

@@ -1,0 +1,46 @@
+.revenue-workflow-view {
+  margin-top: clamp(8px, .8vw, 12px);
+  overflow-x: auto;
+  background: #f0effb;
+  border: 1px solid #ddd9e9;
+  border-radius: 12px;
+  scrollbar-color: #8778b0 #f0effb;
+}
+.revenue-workflow-view:focus-visible { outline: 2px solid #7564a8; outline-offset: 3px; }
+.revenue-workflow-view svg {
+  display: block;
+  width: 100%;
+  min-width: 760px;
+  font: 11px ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+.revenue-flow-node rect {
+  fill: #fff;
+  stroke: #a89abd;
+  animation: revenue-node-glow 6.3s ease var(--flow-delay) infinite both;
+}
+.revenue-flow-node text { fill: #252033; }
+.revenue-flow-caption { fill: #615a72; font-size: 12px; }
+.revenue-flow-edge path { fill: none; stroke: #9384af; }
+.revenue-flow-edge .revenue-flow-pulse {
+  stroke: #8C75CB;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 16 100;
+  stroke-dashoffset: 16;
+  opacity: 0;
+  filter: drop-shadow(0 0 3px #8C75CB);
+  animation: revenue-flow-travel 6.3s linear var(--flow-delay) infinite both;
+}
+@keyframes revenue-node-glow {
+  0%, 45%, 100% { stroke: #a89abd; fill: #fff; filter: none; }
+  11%, 23% { stroke: #8C75CB; fill: #e8e0f8; filter: drop-shadow(0 0 4px #8C75CB); }
+}
+@keyframes revenue-flow-travel {
+  0% { opacity: 0; stroke-dashoffset: 16; }
+  2% { opacity: 1; }
+  11% { opacity: 1; }
+  15%, 100% { opacity: 0; stroke-dashoffset: -100; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .revenue-flow-node rect, .revenue-flow-edge .revenue-flow-pulse { animation: none; }
+}

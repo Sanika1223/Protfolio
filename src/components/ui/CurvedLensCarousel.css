@@ -90,7 +90,7 @@
 
   backface-visibility: hidden;
   will-change: transform;
-  cursor: pointer;
+  cursor:var(--portfolio-hand-cursor, pointer);
 }
 
 .lens-card.active {
@@ -464,7 +464,7 @@
   border: 1px solid rgba(229,231,235,.25);
   background: #201b18;
   color: var(--beige, #e5e7eb);
-  cursor: pointer;
+  cursor:var(--portfolio-hand-cursor, pointer);
   transition: background .25s ease, color .25s ease, border-color .25s ease;
 }
 

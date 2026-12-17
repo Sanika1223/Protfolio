@@ -1,0 +1,92 @@
+.spotlight-card {
+  position: relative;
+  isolation: isolate;
+}
+.spotlight-card::before,
+.spotlight-card::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .23s ease;
+}
+.spotlight-card::before {
+  z-index: -1;
+  background: radial-gradient(145px circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%),
+    color-mix(in srgb, var(--spotlight-color) 12%, transparent), transparent);
+}
+@supports (mask-composite: exclude) {
+  .spotlight-card::after {
+    padding: 1px;
+    background: radial-gradient(125px circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%),
+      color-mix(in srgb, var(--spotlight-edge-color) 58%, transparent), transparent);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .spotlight-card[data-spotlight-active]::before,
+  .spotlight-card[data-spotlight-active]::after { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spotlight-card::before, .spotlight-card::after { transition: none; }
+}
+
+.spotlight-card[data-glow-color="cyan"]::before {
+  background: radial-gradient(155px circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%),
+    color-mix(in srgb, var(--spotlight-color) 10%, transparent), transparent);
+}
+@supports (mask-composite: exclude) {
+  .spotlight-card[data-glow-color="cyan"]::after {
+    inset: -2px;
+    padding: 3px;
+    background: radial-gradient(154px circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%),
+      color-mix(in srgb, var(--spotlight-edge-color) 60%, transparent),
+      color-mix(in srgb, var(--spotlight-color) 32%, transparent) 42%, transparent 92%);
+  }
+}
+.spotlight-card-halo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+@supports (mask-image: radial-gradient(black, transparent)) {
+  .spotlight-card-halo {
+    box-shadow: 0 0 10px 2px color-mix(in srgb, var(--spotlight-color) 34%, transparent),
+      0 0 18px 5px color-mix(in srgb, var(--spotlight-edge-color) 15%, transparent);
+    mask-image: radial-gradient(170px circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%),
+      black, rgb(0 0 0 / .68) 45%, transparent 93%);
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .spotlight-card[data-spotlight-active] .spotlight-card-halo { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spotlight-card-halo { transition: none; }
+}
+
+.spotlight-card[data-glow-color="warm"]::before {
+  background: radial-gradient(165px circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%),
+    #FF5CAD19, #FF914D12 40%, #FFD16608 67%, transparent 95%);
+}
+@supports (mask-composite: exclude) {
+  .spotlight-card[data-glow-color="warm"]::after {
+    inset: -3px;
+    padding: 4px;
+    background: radial-gradient(175px circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%),
+      #FF5CADa8, #FF914D8c 34%, #FFD16657 65%, transparent 96%);
+  }
+}
+@supports (mask-image: radial-gradient(black, transparent)) {
+  .spotlight-card[data-glow-color="warm"] .spotlight-card-halo {
+    box-shadow: 0 0 10px 2px #FF5CAD52, 0 0 17px 4px #FF914D30, 0 0 23px 6px #FFD1661f;
+    mask-image: radial-gradient(185px circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%),
+      black, rgb(0 0 0 / .68) 46%, transparent 95%);
+  }
+}

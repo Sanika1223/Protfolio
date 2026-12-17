@@ -1,0 +1,43 @@
+.revenueguard-count {
+  display: block;
+  color: #6650a5;
+  font-size: clamp(1.65rem, 3.2vw, 2.45rem);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.revenueguard-content .revenueguard-highlight {
+  border-color: #b7a8d8;
+  background-image: linear-gradient(0deg, #faf9fd 24%, #faf9fd70 100%),
+    url('/images/revenueguard-investigation.webp');
+  background-position: center, top right;
+  background-size: cover, cover;
+}
+.revenueguard-highlight h3 { color: #6650a5; }
+
+.revenueguard-automation {
+  margin: 0;
+  padding-inline-start: 1.05rem;
+  font-size: .875rem;
+  line-height: 1.5;
+}
+.revenueguard-automation li + li { margin-top: .3rem; }
+
+.revenueguard-links { display: grid; gap: .5rem; }
+.revenueguard-links a {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .5rem .65rem;
+  color: #554087;
+  background: #f4f0fc;
+  border: 1px solid #ddd9e9;
+  border-radius: 9px;
+  font-size: .8125rem;
+  font-weight: 700;
+  line-height: 1.35;
+  transition: background-color .25s ease, border-color .25s ease;
+}
+.revenueguard-links a:hover { background: #e8e0f8; border-color: #b7a8d8; }
+.revenueguard-links svg { flex: none; }
+.revenueguard-local-note { margin-top: .65rem; color: #615a72; font-size: .8125rem; }
