@@ -342,6 +342,16 @@ export default function App() {
               <a className="pill secondary" href={gmailCompose} target="_blank" rel="noopener noreferrer">
                 <Mail size={17} aria-hidden="true" /> Email me in Gmail <ArrowUpRight size={15} aria-hidden="true" />
               </a>
+              <a
+                className="pill secondary"
+                href={`https://wa.me/919028296796?text=${encodeURIComponent(
+                  'Hi Sanika, I found your portfolio and wanted to get in touch.'
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Phone size={17} aria-hidden="true" /> WhatsApp me <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
             </div>
             <p className="form-note">Prefer another email app? <a href={`mailto:${email}`}>Open your email app</a>.</p>
           </div>
