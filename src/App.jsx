@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowUpRight, BadgeCheck, BarChart3, Binary,
@@ -211,6 +211,87 @@ function FAQ() {
   </div>;
 }
 
+function ContactForm() {
+  const [status, setStatus] = useState('idle');
+  const [notice, setNotice] = useState('');
+  const sending = useRef(false);
+  const attempt = useRef(null);
+
+  async function handleSubmit(event) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    if (sending.current || !form.reportValidity()) return;
+
+    const fields = Object.fromEntries(new FormData(form));
+    for (const key of ['name', 'email', 'subject', 'message']) fields[key] = fields[key].trim();
+    if (['name', 'email', 'subject', 'message'].some((key) => !fields[key])) {
+      setStatus('error');
+      setNotice('Please complete all four fields.');
+      return;
+    }
+
+    const fingerprint = JSON.stringify(fields);
+    if (attempt.current?.fingerprint !== fingerprint) {
+      attempt.current = { fingerprint, id: crypto.randomUUID(), submittedAt: new Date().toISOString() };
+    }
+
+    sending.current = true;
+    setStatus('sending');
+    setNotice('Sending your message…');
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...fields, submissionId: attempt.current.id, submittedAt: attempt.current.submittedAt }),
+        signal: AbortSignal.timeout(12000),
+      });
+      const result = await response.json().catch(() => null);
+      if (!response.ok || result?.sent !== true) {
+        setStatus('error');
+        setNotice(result?.error || 'Your message couldn’t be sent. Please try again.');
+        return;
+      }
+      form.reset();
+      attempt.current = null;
+      setStatus('success');
+      setNotice('Thank you! Your message has been sent successfully.');
+    } catch {
+      setStatus('error');
+      setNotice('We couldn’t confirm that your message was sent. Please try again.');
+    } finally {
+      sending.current = false;
+    }
+  }
+  return <form className="contact-form" onSubmit={handleSubmit} aria-busy={status === 'sending'}>
+    <div className="contact-honeypot" aria-hidden="true">
+      <label>Leave this field empty<input name="website" tabIndex={-1} autoComplete="off" /></label>
+    </div>
+    <div className="form-row">
+      <label>Full name<input name="name" readOnly={status === 'sending'} autoComplete="name" required maxLength={100} /></label>
+      <label>Email address<input type="email" name="email" readOnly={status === 'sending'} autoComplete="email" required maxLength={200} /></label>
+    </div>
+    <label>Subject<input name="subject" readOnly={status === 'sending'} required maxLength={150} /></label>
+    <label>Message<textarea name="message" readOnly={status === 'sending'} rows="5" required maxLength={1500} /></label>
+    <FlameButton type="submit" disabled={status === 'sending'} text={status === 'sending' ? 'Sending…' : 'Send Message'} />
+    <p className="form-note" aria-live="polite">{notice || 'I’ll reply to the email address you provide.'}</p>
+    <div className="actions contact-actions">
+      <a className="pill secondary" href={gmailCompose} target="_blank" rel="noopener noreferrer">
+        <Mail size={17} aria-hidden="true" /> Email me in Gmail <ArrowUpRight size={15} aria-hidden="true" />
+      </a>
+      <a
+        className="pill secondary"
+        href={`https://wa.me/919028296796?text=${encodeURIComponent(
+          'Hi Sanika, I found your portfolio and wanted to get in touch.'
+        )}`}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <Phone size={17} aria-hidden="true" /> WhatsApp me <ArrowUpRight size={15} aria-hidden="true" />
+      </a>
+    </div>
+  </form>;
+}
+
 export default function App() {
   return <>
     <a className="skip" href="#home">Skip to content</a>
@@ -335,26 +416,7 @@ export default function App() {
               <a className="pill secondary" href={resumeDownload} download="Sanika_Parate.pdf"><Download size={17} /> Download Resume</a>
             </div>
           </div>
-          <div className="contact-form">
-            <h3>Get in touch</h3>
-            <p>Open a draft in Gmail and send a message from your own account.</p>
-            <div className="actions contact-actions">
-              <a className="pill secondary" href={gmailCompose} target="_blank" rel="noopener noreferrer">
-                <Mail size={17} aria-hidden="true" /> Email me in Gmail <ArrowUpRight size={15} aria-hidden="true" />
-              </a>
-              <a
-                className="pill secondary"
-                href={`https://wa.me/919028296796?text=${encodeURIComponent(
-                  'Hi Sanika, I found your portfolio and wanted to get in touch.'
-                )}`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Phone size={17} aria-hidden="true" /> WhatsApp me <ArrowUpRight size={15} aria-hidden="true" />
-              </a>
-            </div>
-            <p className="form-note">Prefer another email app? <a href={`mailto:${email}`}>Open your email app</a>.</p>
-          </div>
+          <ContactForm />
         </Reveal>
       </section>
     </main>
