@@ -1,4 +1,5 @@
-import { Github, Network } from 'lucide-react';
+import type { ReactNode } from 'react';
+import { ExternalLink, Github, Network } from 'lucide-react';
 import { motion, useReducedMotion } from 'framer-motion';
 import './testimonial.css';
 import './revenueguard-project.css';
@@ -10,12 +11,12 @@ const automation = [
   'Monitor model drift.',
 ];
 
-const projectLinks = [
+const revenueLinks = [
   ['View GitHub Repository', 'https://github.com/Sanika1223/RevenueGuard-AI-', Github],
   ['Explore System Architecture (GitDiagram)', 'https://gitdiagram.com/Sanika1223/RevenueGuard-AI-', Network],
 ] as const;
 
-const columns = [
+const revenueColumns = [
   [
     {
       style: 'feature',
@@ -61,7 +62,28 @@ const reveal = {
   }),
 };
 
-export default function RevenueGuardProject() {
+type ProjectCard = {
+  style: string;
+  title: string;
+  description?: string;
+  count?: boolean;
+  highlight?: boolean;
+  items?: string[];
+  links?: boolean;
+  tags?: string[];
+  image?: { src: string; alt: string };
+};
+
+type FeaturedProjectProps = {
+  id: string;
+  title: ReactNode;
+  subtitle: string;
+  columns: ProjectCard[][];
+  projectLinks: ReadonlyArray<readonly [string, string, typeof Github]>;
+  children?: ReactNode;
+};
+
+function FeaturedProject({ id, title, subtitle, columns, projectLinks, children }: FeaturedProjectProps) {
   const reduced = useReducedMotion();
   const onScroll = {
     initial: reduced ? false as const : 'hidden',
@@ -71,28 +93,31 @@ export default function RevenueGuardProject() {
   };
 
   return (
-    <section id="testimonials" className="section testimonials testimonials-light" aria-labelledby="testimonials-title">
+    <section id={id} className="section testimonials testimonials-light" aria-labelledby={`${id}-title`}>
       <div className="shell">
         <header className="section-title">
-          <motion.h2 id="testimonials-title" {...onScroll} custom={0}>RevenueGuard <span>AI</span></motion.h2>
+          <motion.h2 id={`${id}-title`} {...onScroll} custom={0}>{title}</motion.h2>
           <motion.p className="section-description" {...onScroll} custom={0.08}>
-            AI-Powered Revenue Leakage Detection &amp; Financial Automation Platform
+            {subtitle}
           </motion.p>
         </header>
         <div className="revenueguard-content">
           <div className="testimonials-grid">
             {columns.map((column, index) => (
               <div className="testimonials-column" key={column[0].title}>
-                {column.map(({ style, title, description, count, highlight, items, links }) => (
+                {column.map(({ style, title, description, count, highlight, items, links, tags, image }) => (
                   <motion.article
                     className={`testimonial-card testimonial-card--${style}${highlight ? " revenueguard-highlight" : ""}`}
                     key={title}
                     {...onScroll}
                     custom={index * 0.08}
                   >
+                    {image && <img src={image.src} alt={image.alt} width={900} height={515} loading="lazy"
+                      style={{ width: '100%', height: 'auto', borderRadius: 9, border: '1px solid #E9E7EF' }} />}
                     <h3>{count ? <><span className="revenueguard-count">120,900</span> Synthetic Transactions</> : title}</h3>
                     {description && <p>{description}</p>}
                     {items && <ul className="revenueguard-automation">{items.map((item) => <li key={item}>{item}</li>)}</ul>}
+                    {tags && <div className="chips">{tags.map((tag) => <span key={tag}>{tag}</span>)}</div>}
                     {links && (
                       <div className="revenueguard-links">
                         {projectLinks.map(([label, href, Icon]) => (
@@ -107,10 +132,82 @@ export default function RevenueGuardProject() {
               </div>
             ))}
           </div>
-          <RevenueGuardWorkflow />
-          <p className="revenueguard-local-note">Automated AI investigations and email delivery run in the local environment.</p>
+          {children}
         </div>
       </div>
     </section>
+  );
+}
+
+export default function RevenueGuardProject() {
+  return (
+    <FeaturedProject id="testimonials" title={<>RevenueGuard <span>AI</span></>}
+      subtitle="AI-Powered Revenue Leakage Detection & Financial Automation Platform"
+      columns={revenueColumns} projectLinks={revenueLinks}>
+      <RevenueGuardWorkflow />
+      <p className="revenueguard-local-note">Automated AI investigations and email delivery run in the local environment.</p>
+    </FeaturedProject>
+  );
+}
+
+const weatherColumns: ProjectCard[][] = [
+  [
+    {
+      style: 'feature',
+      title: 'Project Description',
+      description: 'An end-to-end weather platform for Nagpur, Pune, Bangalore, Hyderabad, and Mumbai. It combines live weather monitoring, historical climate analysis, forecast verification, and seasonal climate modelling in Streamlit.',
+      image: {
+        src: '/images/weather-intelligence-overview.webp',
+        alt: 'Weather Intelligence Streamlit dashboard showing city filters and current weather metrics',
+      },
+    },
+    {
+      style: 'lavender',
+      title: 'Technology Stack',
+      tags: ['Python', 'SQL', 'PostgreSQL', 'Streamlit', 'Pandas', 'NumPy', 'Scikit-learn', 'REST APIs', 'Machine Learning', 'Data Engineering'],
+    },
+  ],
+  [
+    {
+      style: 'standard',
+      title: 'Forecast Accuracy & Anomalies',
+      description: 'Evaluates fixed 24-hour forecasts against ERA5 reanalysis using MAE, RMSE, and forecast bias. Flags unusual weather using robust statistical thresholds.',
+    },
+    {
+      style: 'standard',
+      title: 'Climate Impact & Seasonal Trends',
+      description: 'Tracks air quality with CAMS and urban CO₂ estimates with Climate TRACE. Uses Ridge Regression to model seasonal climate trends.',
+    },
+    {
+      style: 'standard',
+      title: 'Data-Grounded Assistant',
+      description: 'Answers questions using database-backed results. Optional Gemini support classifies questions, while the analytics engine computes the answers.',
+    },
+  ],
+  [
+    {
+      style: 'blue',
+      title: 'Data Pipeline & Reporting',
+      items: [
+        'Automatically ingests Open-Meteo data and stores structured observations and forecast snapshots in PostgreSQL.',
+        'Validates, normalizes, and deduplicates records, with audit logs for pipeline health.',
+        'Explores results in interactive Streamlit dashboards with CSV and PDF exports.',
+      ],
+    },
+    { style: 'feature', title: 'Project Links', links: true },
+  ],
+];
+
+const weatherLinks = [
+  ['View GitHub Repository', 'https://github.com/Sanika1223/AI_Powered_Weather_Intelligence', Github],
+  ['Live Demo', 'https://ai-weather-intelligence.streamlit.app/', ExternalLink],
+] as const;
+
+export function WeatherIntelligenceProject() {
+  return (
+    <FeaturedProject id="weather-intelligence"
+      title={<>AI-Powered Weather Intelligence <span>&amp; Forecast Analytics</span></>}
+      subtitle="Live weather, forecast verification, and climate trends across five Indian cities"
+      columns={weatherColumns} projectLinks={weatherLinks} />
   );
 }
