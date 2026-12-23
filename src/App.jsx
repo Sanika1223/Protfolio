@@ -12,7 +12,7 @@ import CueFlexGrowBenefitsReveal from './components/ui/cue-flex-grow-benefits-re
 import { GlowCard } from '@/components/ui/spotlight-card';
 import '@/components/ui/scatter-list.css';
 import ShutterGlyphFooter from '@/components/ui/shutter-glyph-footer';
-import RevenueGuardProject from "@/components/ui/revenueguard-project";
+import RevenueGuardProject, { WeatherIntelligenceProject } from "@/components/ui/revenueguard-project";
 import './Portfolio.css';
 
 const MushroomMascot3D = lazy(() => import('./components/ui/MushroomMascot3D'));
@@ -22,7 +22,7 @@ const nav = [
   { label: 'About', section: 'about' },
   { label: 'Skills', section: 'skills' },
   { label: 'Experience', section: 'experience' },
-  { label: 'Projects', section: 'testimonials' },
+  { label: 'Projects', section: 'weather-intelligence' },
   { label: 'Let’s Connect', section: 'contact', className: 'nav-contact' },
 ];
 const email = 'paratesanika@gmail.com';
@@ -331,6 +331,7 @@ export default function App() {
 
       <CueFlexGrowBenefitsReveal />
 
+      <WeatherIntelligenceProject />
       <RevenueGuardProject />
 
       <section id="projects" className="section projects-section">
