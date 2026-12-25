@@ -155,10 +155,10 @@ const weatherColumns: ProjectCard[][] = [
     {
       style: 'feature',
       title: 'Project Description',
-      description: 'An end-to-end weather platform for Nagpur, Pune, Bangalore, Hyderabad, and Mumbai. It combines live weather monitoring, historical climate analysis, forecast verification, and seasonal climate modelling in Streamlit.',
+      description: 'An end-to-end weather platform for Nagpur, Pune, Bangalore, Hyderabad, and Mumbai. Its Streamlit dashboard brings together current conditions, a seven-day forecast, hourly temperature and rain charts, and an interactive India map.',
       image: {
-        src: '/images/weather-intelligence-overview.webp',
-        alt: 'Weather Intelligence Streamlit dashboard showing city filters and current weather metrics',
+        src: '/images/weather-refresh.jpg',
+        alt: 'Weather Intelligence Streamlit dashboard showing current conditions, the seven-day forecast, and the India map',
       },
     },
     {
@@ -180,8 +180,8 @@ const weatherColumns: ProjectCard[][] = [
     },
     {
       style: 'standard',
-      title: 'Data-Grounded Assistant',
-      description: 'Answers questions using database-backed results. Optional Gemini support classifies questions, while the analytics engine computes the answers.',
+      title: 'Floating Weather & Climate Assistant',
+      description: 'Available on every dashboard page. It keeps the conversation as you navigate and answers with database-backed weather and climate results.',
     },
   ],
   [
@@ -207,7 +207,7 @@ export function WeatherIntelligenceProject() {
   return (
     <FeaturedProject id="weather-intelligence"
       title={<>AI-Powered Weather Intelligence <span>&amp; Forecast Analytics</span></>}
-      subtitle="Live weather, forecast verification, and climate trends across five Indian cities"
+      subtitle="Live weather, seven-day forecasts, and climate analytics across five Indian cities"
       columns={weatherColumns} projectLinks={weatherLinks} />
   );
 }
