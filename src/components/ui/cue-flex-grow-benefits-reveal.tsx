@@ -2,7 +2,7 @@ import { BarChart3, Code2, ScanLine } from 'lucide-react';
 import './cue-flex-grow-benefits-reveal.css';
 
 const items = [
-  { title: 'Freelance Data Annotator', company: 'Shift', time: '3 Months · Remote', Icon: ScanLine,
+  { title: 'Freelance Data Annotator', company: 'Shift', time: '6 Months · Jun–Nov 2026 · Remote', Icon: ScanLine,
     tasks: ['Data annotation and categorisation', 'Dataset review and validation', 'Data consistency and quality checks'] },
   { title: 'MIS Executive Intern', company: 'KultureHire', time: '2026 · Remote', Icon: BarChart3,
     tasks: ['Business data collection and organisation', 'Operational reporting', 'KPI dashboards and performance insights'] },

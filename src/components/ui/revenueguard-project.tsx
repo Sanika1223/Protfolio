@@ -200,7 +200,8 @@ const weatherColumns: ProjectCard[][] = [
 
 const weatherLinks = [
   ['View GitHub Repository', 'https://github.com/Sanika1223/AI_Powered_Weather_Intelligence', Github],
-  ['Live Demo', 'https://ai-weather-intelligence.streamlit.app/', ExternalLink],
+  ['GitDiagram', 'https://gitdiagram.com/Sanika1223/AI_Powered_Weather_Intelligence', Network],
+  ['Visit', 'https://ai-weather-intelligence.streamlit.app/', ExternalLink],
 ] as const;
 
 export function WeatherIntelligenceProject() {
